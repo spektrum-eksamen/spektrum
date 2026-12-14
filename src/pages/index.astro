@@ -3,66 +3,235 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <section class="ramme hero">
-    <figure class="hero__foto">
-      <div class="foto foto--4x5">
+		<section class="hero ramme">
+  <figure>
+    <div class="foto foto--4x5 lys lys--altid">
+      <img
+        class="hero-img"
+        src=""
+        alt="spktrm 2026-01 ring, sølv 925"
+      />
+    </div>
+
+    <figcaption class="etiket billedtekst">
+      spktrm 2026-01 ring, sølv 925
+    </figcaption>
+  </figure>
+
+  <div class="hero-tekst-container">
+    <div class="titel">
+      <h1 class="hero-titel h1">
+        udvid dit spektrum
+      </h1>
+
+      <p class="hero-undertitle etiket">
+        håndlavede smykker af jonas lykholt
+      </p>
+    </div>
+
+    <p class="hero-tekst intro">
+      For Jonas er et smykke mere end pynt.
+      Det er en genstand, man bærer tæt på kroppen
+      og tillægger værdi.
+    </p>
+
+    <a href="/arkiv" class="hero-button knap knap--omrids">
+      se arkivet
+      <span class="knap__pil">→</span>
+    </a>
+  </div>
+</section>
+<section class="fra-arkiv ramme">
+  <div class="titel">
+    <p class="etiket">fra arkivet</p>
+    <h2 class="h2">seneste smykker</h2>
+  </div>
+
+  <div class="arkiv-grid swipe">
+    <figure>
+      <div class="foto foto--4x5 lys">
         <img
-          src="/images/arkiv/2026/spktrm-2026-01-1.webp"
-          alt="SPKTRM 2026-01, ring i sølv 925 med farvet sten"
-          width="800"
-          height="1000"
-          fetchpriority="high"
+          class="arkiv1-img"
+          src=""
+          alt="spktrm 2026-02 halskæde, sølv 925"
         />
       </div>
-      <figcaption class="etiket billedtekst">SPKTRM 2026-01 | Ring, sølv 925</figcaption>
+
+      <figcaption class="etiket billedtekst">
+        spktrm 2026-02 halskæde, sølv 925
+      </figcaption>
     </figure>
 
-    <div class="hero__tekst">
-      <p class="etiket kun-desktop">Håndlavede smykker af Jonas Lykholt</p>
-      <div class="hero__blok">
-        <div class="titel">
-          <h1 class="h1">Udvid dit spektrum</h1>
-          <p class="etiket kun-mobil">Håndlavede smykker af Jonas Lykholt</p>
-        </div>
-        <p class="intro">For Jonas er et smykke mere end pynt. Det er en genstand, man bærer tæt på kroppen og tillægger værdi.</p>
-        <a class="knap knap--omrids" href="/arkiv/"><span>Se arkivet</span></a>
+    <figure>
+      <div class="foto foto--4x5 lys">
+        <img
+          class="arkiv2-img"
+          src=""
+          alt="spktrm 2026-03 ring, sølv 925"
+        />
       </div>
+
+      <figcaption class="etiket billedtekst">
+        spktrm 2026-03 ring, sølv 925
+      </figcaption>
+    </figure>
+  </div>
+
+  <a href="/arkiv" class="arkiv-button link">
+    se hele arkivet
+    <span class="link__pil">→</span>
+  </a>
+</section>
+
+<section class="citat-sektion ramme">
+  <blockquote class="forside-citat">
+    <p class="citat">
+      "Et smykke kan være en stærk måde at udtrykke sig på."
+    </p>
+
+    <footer class="etiket">
+      jonas lykholt
+    </footer>
+  </blockquote>
+</section>
+		
+<section class="fra-journalen ramme">
+  <h2 class="etiket">fra journalen</h2>
+
+  <div class="journal-grid">
+    <div class="foto journal-foto">
+      <img
+        class="journal-img"
+        src=""
+        alt="Billede af en ring i produktion"
+      />
     </div>
-  </section>
+
+    <div class="journal-tekst">
+      <p class="etiket">journal / 2026</p>
+
+      <h3 class="h3">
+        nogle gange viser stenen selv vejen.
+      </h3>
+
+      <a href="" class="link">
+        læs indlægget
+        <span class="link__pil">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="kontakt ramme">
+  <h2 class="h2">
+    nogle smykker begynder med en samtale.
+  </h2>
+
+  <a href="/sigHej" class="sigHej-button knap knap--udfyldt">
+    sig hej
+    <span class="knap__pil">→</span>
+  </a>
+</section>
 </Layout>
 
+
 <style>
-  /* Mobil først: foto og tekst under hinanden */
+
   .hero {
     display: grid;
     gap: var(--s48);
+    padding-bottom: var(--s80);
   }
 
-  .hero__blok {
+  .hero-tekst-container {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .fra-arkiv {
+    display: grid;
+    gap: var(--overskrift-til-indhold);
+  }
+
+  .arkiv-button {
+    justify-self: start;
+  }
+
+  .forside-citat {
+    margin: 0;
+    display: grid;
+    gap: var(--s16);
+    padding: var(--citat) 0;
+  }
+
+  .fra-journalen {
+    display: grid;
+    gap: var(--overskrift-til-indhold);
+  }
+
+  .journal-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--s16);
+    align-items: start;
+  }
+
+  .journal-foto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .journal-tekst {
     display: grid;
     gap: var(--s16);
   }
 
-  /* Desktop: foto i kolonne 1–7, tekst i kolonne 9–12 */
+  .journal-tekst .link {
+    justify-self: start;
+  }
+
+  .kontakt {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .fra-arkiv,
+  .fra-journalen,
+  .kontakt {
+    border-top: var(--linje);
+    padding-top: var(--s24);
+  }
+
   @media (min-width: 1024px) {
     .hero {
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--s24);
+      grid-template-columns: 2fr 1fr;
+      gap: var(--s80);
+      align-items: center;
     }
 
-    .hero__foto {
-      grid-column: 1 / 8;
+    .arkiv-button {
+      justify-self: end;
     }
 
-    .hero__tekst {
-      grid-column: 9 / 13;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .forside-citat {
+      width: 55%;
+      margin: auto;
     }
 
-    .hero__blok {
-      gap: var(--s24);
+    .journal-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s80);
+    }
+
+    .journal-foto {
+      aspect-ratio: 7 / 5;
+    }
+
+    .kontakt {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .sigHej-button {
+      justify-self: end;
     }
   }
 </style>
