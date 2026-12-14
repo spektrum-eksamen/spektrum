@@ -1,0 +1,252 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <section class="om-jonas ramme">
+    <h1 class="h1">om jonas</h1>
+
+    <div class="jonas-grid">
+      <figure>
+        <div class="foto foto--4x5">
+          <img
+            class="jonas-img"
+            src=""
+            alt="Portræt af Jonas Lykholt i hans værksted"
+          />
+        </div>
+
+        <figcaption class="etiket billedtekst">
+          jonas lykholt, københavn
+        </figcaption>
+      </figure>
+
+      <div class="jonas-tekst">
+        <p class="citat">
+          For Jonas er et smykke mere end pynt.
+          Det er en genstand, man bærer tæt på
+          kroppen og tillægger værdi.
+        </p>
+
+        <div class="brodtekst">
+          <p>
+            Brandet startede med et savn. Lige siden
+            teenageårene har Jonas manglet et smykkebrand,
+            der først og fremmest lavede smykker til mænd:
+            smykker med tyngde, karakter og personlighed.
+            Spektrum er hans svar på det.
+          </p>
+
+          <p>
+            Spektrum blev grundlagt i København i 2022.
+            Et smykke kan åbne for nye sider af en selv
+            og udvide ens horisont. Deraf navnet:
+            at udvide sit spektrum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="processen ramme">
+    <h2 class="etiket">processen</h2>
+
+    <div class="proces-billeder">
+      <div class="foto">
+        <img
+          class="proces1-img"
+          src=""
+          alt="Bearbejdning af smykker i værkstedet"
+        />
+      </div>
+
+      <div class="foto">
+        <img
+          class="proces2-img"
+          src=""
+          alt="Jonas arbejder med smykkernes voksmodeller"
+        />
+      </div>
+    </div>
+
+    <ol class="proces-trin">
+      <li>
+        <h3 class="etiket">01 voks</h3>
+
+        <p>
+          Formen skæres i voks. Den er grim i starten,
+          og sådan skal den være. Det er her, smykket
+          får sin vægt.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="etiket">02 støbning</h3>
+
+        <p>
+          Voksen bliver til metal. Sølv eller guld,
+          støbt i sand.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="etiket">03 sten</h3>
+
+        <p>
+          Mange smykker bliver formet omkring en
+          farverig og kraftfuld sten.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="etiket">04 polering</h3>
+
+        <p>
+          Det polerede møder det tilfældige.
+          Formen bearbejdes, til den føles rigtig.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+
+  <section class="i-dialog ramme">
+    <h2 class="etiket">i dialog</h2>
+
+    <div class="dialog-grid">
+      <div class="foto foto--4x5 dialog-foto">
+        <img
+          class="dialog-img"
+          src=""
+          alt="Håndlavet sølvring med en mørk sten"
+        />
+      </div>
+
+      <div class="dialog-tekst">
+        <h3 class="h2">
+          nogle smykker begynder med en samtale.
+        </h3>
+
+        <p>
+          Mange smykker bliver til i dialog med kunden.
+          Sammen finder de en retning og former smykket,
+          til det er dét, kunden ønsker sig, men stadig
+          med den æstetik, der kendetegner Spektrum.
+        </p>
+
+        <a href="/sigHej" class="sigHej-button knap knap--udfyldt">
+          sig hej
+          <span class="knap__pil">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .om-jonas {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .jonas-grid {
+    display: grid;
+    gap: var(--s32);
+  }
+
+  .jonas-tekst {
+    display: grid;
+    gap: var(--s24);
+    align-content: start;
+  }
+
+  .processen {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .proces-billeder {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: var(--s16);
+    overflow-x: auto;
+  }
+
+  .proces-billeder .foto {
+  aspect-ratio: 5 / 4;
+}
+
+  .proces-trin {
+    display: grid;
+    gap: var(--s24);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .proces-trin li {
+    display: grid;
+    gap: var(--s12);
+    border-top: var(--linje);
+    padding-top: var(--s16);
+  }
+
+  .i-dialog {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .dialog-foto {
+    display: none;
+  }
+
+  .dialog-tekst {
+    display: grid;
+    gap: var(--s24);
+    align-content: start;
+  }
+
+  .processen,
+  .i-dialog {
+    border-top: var(--linje);
+    padding-top: var(--s32);
+  }
+
+  @media (min-width: 1024px) {
+
+    .om-jonas,
+    .processen,
+    .i-dialog {
+      gap: var(--s48);
+    }
+
+    .jonas-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s120);
+    }
+
+    .proces-billeder {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s24);
+  overflow: visible;
+}
+
+    .proces-trin {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dialog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s64);
+    }
+
+    .dialog-foto {
+      display: block;
+    }
+  }
+</style>
