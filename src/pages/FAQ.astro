@@ -2,203 +2,168 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spektrum – Spørgsmål og svar</title>
-  </head>
+---
+import Layout from '../layouts/Layout.astro';
+---
 
-  <body>
-    <Layout>
-      <header class="header">
-        <div class="header-container">
-          <a href="#" class="logo">SPEKTRUM</a>
+<Layout>
+  <section class="faq-intro ramme">
+    <div class="titel">
+      <p class="etiket">forum</p>
+      <h1 class="h1">spørgsmål og svar</h1>
+    </div>
 
-        <nav class="main-navigation">
-          <ul>
-            <li><a href="#">ARKIV</a></li>
-            <li><a href="#">JOURNAL</a></li>
-            <li><a href="#">OM</a></li>
-            <li><a href="#">SIG HEJ</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <p class="intro">
+      Det praktiske. Finder du ikke dit spørgsmål her, så sig hej.
+    </p>
+  </section>
 
-    <main class="main-content">
-      <section class="faq-section">
-        <div class="faq-introduction">
-          <div class="section-label">
-            <span>FORUM</span>
-          </div>
 
-          <div class="faq-heading">
-            <h1>SPØRGSMÅL OG SVAR</h1>
-          </div>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">bestilling</h2>
 
-          <div class="faq-description">
-            <p>Det praktiske. Stil dit spørgsmål ikke her, så sig hej.</p>
-          </div>
-        </div>
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan bestiller jeg et smykke?</summary>
+        <p>Kontakt Jonas for at høre mere om bestilling af et smykke.</p>
+      </details>
 
-        <div class="faq-content">
-          <div class="faq-category">
-            <span class="category-label">BESTILLING</span>
+      <details>
+        <summary>Kan jeg købe et smykke fra arkivet?</summary>
+        <p>Kontakt Jonas for information om smykker fra arkivet.</p>
+      </details>
 
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>HVORDAN BESTILLER JEG ET SMYKKE?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for at høre mere om bestilling af et smykke.</p>
-                </div>
-              </details>
+      <details>
+        <summary>Hvad koster et smykke?</summary>
+        <p>Prisen afhænger af smykkets design og materialer.</p>
+      </details>
+    </div>
+  </section>
 
-              <details class="faq-item">
-                <summary>KAN JEG KØBE ET SMYKKE FRA ARKIVET?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for information om smykker fra arkivet.</p>
-                </div>
-              </details>
 
-              <details class="faq-item">
-                <summary>HVAD KOSTER ET SMYKKE?</summary>
-                <div class="faq-answer">
-                  <p>Prisen afhænger af smykkets design og materialer.</p>
-                </div>
-              </details>
-            </div>
-          </div>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">størrelse</h2>
 
-          <div class="faq-category">
-            <span class="category-label">STØRRELSE</span>
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan finder jeg min ringstørrelse?</summary>
+        <p>Kontakt Jonas for hjælp til at finde din ringstørrelse.</p>
+      </details>
 
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>HVORDAN FINDER JEG MIN RINGSTØRRELSE?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for hjælp til at finde din ringstørrelse.</p>
-                </div>
-              </details>
+      <details>
+        <summary>Laver Jonas andet end ringe?</summary>
+        <p>Jonas arbejder med forskellige typer af smykker.</p>
+      </details>
+    </div>
+  </section>
 
-              <details class="faq-item">
-                <summary>LAVER JONAS ANDET END RINGE?</summary>
-                <div class="faq-answer">
-                  <p>Jonas arbejder med forskellige typer af smykker.</p>
-                </div>
-              </details>
-            </div>
-          </div>
 
-          <div class="faq-category">
-            <span class="category-label">PLEJE OG GULD</span>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">pleje og guld</h2>
 
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>HVILKE METALLER ARBEJDER JONAS MED?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for information om de forskellige materialer.</p>
-                </div>
-              </details>
+    <div class="faq-liste">
+      <details>
+        <summary>Hvilke metaller arbejder Jonas med?</summary>
+        <p>Kontakt Jonas for information om de forskellige materialer.</p>
+      </details>
 
-              <details class="faq-item">
-                <summary>KAN ET GAMMELT SMYKKE BLIVE TIL ET NYT?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for at høre om mulighederne for at omarbejde et gammelt smykke.</p>
-                </div>
-              </details>
-            </div>
-          </div>
+      <details>
+        <summary>Kan et gammelt smykke blive til et nyt?</summary>
+        <p>Kontakt Jonas for at høre om mulighederne for at omarbejde et gammelt smykke.</p>
+      </details>
+    </div>
+  </section>
 
-          <div class="faq-category">
-            <span class="category-label">PLEJE</span>
 
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>HVORDAN PASSER JEG PÅ SØLV?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for gode råd om pleje af sølvsmykker.</p>
-                </div>
-              </details>
-            </div>
-          </div>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">pleje</h2>
 
-          <div class="faq-category">
-            <span class="category-label">LEVERING</span>
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan passer jeg på sølv?</summary>
+        <p>Kontakt Jonas for gode råd om pleje af sølvsmykker.</p>
+      </details>
+    </div>
+  </section>
 
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>HVOR BLIVER SMYKKERNE LAVET?</summary>
-                <div class="faq-answer">
-                  <p>Kontakt Jonas for mere information om produktionen.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="contact-section">
-        <div class="contact-content">
-          <div class="section-label">
-            <span>NÆSTE</span>
-          </div>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">levering</h2>
 
-          <a href="#" class="contact-link">
-            <h2>SIG HEJ <span>→</span></h2>
-          </a>
+    <div class="faq-liste">
+      <details>
+        <summary>Hvor bliver smykkerne lavet?</summary>
+        <p>Kontakt Jonas for mere information om produktionen.</p>
+      </details>
+    </div>
+  </section>
 
-          <p class="contact-description">Fandt du ikke svaret? Skriv til Jonas.</p>
-        </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <div class="footer-navigation">
-        <div class="footer-column">
-          <h3>ARKIV</h3>
-          <ul>
-            <li><a href="#">2026</a></li>
-            <li><a href="#">2025</a></li>
-            <li><a href="#">2024</a></li>
-            <li><a href="#">2023</a></li>
-          </ul>
-        </div>
+  <section class="kontakt ramme">
+    <p class="etiket">næste</p>
 
-        <div class="footer-column">
-          <h3>SPEKTRUM</h3>
-          <ul>
-            <li><a href="#">Forside</a></li>
-            <li><a href="#">Om Jonas</a></li>
-            <li><a href="#">Journal</a></li>
-            <li><a href="#">Sig hej</a></li>
-          </ul>
-        </div>
+    <h2 class="h2">
+      <a href="/sigHej/">sig hej →</a>
+    </h2>
 
-        <div class="footer-column">
-          <h3>HJÆLP</h3>
-          <ul>
-            <li><a href="#">FAQ</a></li>
-          </ul>
-        </div>
+    <p>Fandt du ikke svaret? Skriv til Jonas.</p>
+  </section>
+</Layout>
 
-        <div class="footer-column">
-          <h3>FØLG</h3>
-          <ul>
-            <li><a href="#">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
+<style>
+  .faq-intro {
+    display: grid;
+    gap: var(--s24);
+  }
 
-      <div class="footer-large-logo">
-        <span>SPEKTRUM</span>
-      </div>
+  .faq-kategori {
+    display: grid;
+    gap: var(--s24);
+  }
 
-      <div class="footer-bottom">
-        <p>© 2026 SPEKTRUM</p>
-        <p>CVR. 12345678</p>
-      </div>
-    </footer>
-  </body>
-</html>
+  details {
+    border-top: var(--linje);
+    padding: var(--s24) 0;
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s16);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    margin-top: var(--s16);
+  }
+
+  .kontakt {
+    display: grid;
+    gap: var(--s16);
+    border-top: var(--linje);
+    padding-top: var(--s24);
+  }
+
+  @media (min-width: 1024px) {
+    .faq-kategori {
+      grid-template-columns: 1fr 3fr;
+      gap: var(--s48);
+    }
+  }
+</style>
