@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Kort from '../components/Kort.astro';
 import Knap from '../components/Knap.astro';
 import Link from '../components/Link.astro';
 import Sektionslabel from '../components/Sektionslabel.astro';
@@ -15,7 +16,6 @@ const options = {
 };
 
 const smykker = await fetch(url, options).then((res) => res.json());
-console.log(smykker);
 ---
 <Layout>
 		<section class="hero ramme">
@@ -62,20 +62,7 @@ console.log(smykker);
   </div>
 
   <div class="arkiv-grid swipe">
-    {smykker.map((smykke) => (
-      <figure>
-        <div class="foto foto--4x5 lys">
-          <img
-            src={`/images/arkiv/${smykke.aar}/spktrm-${smykke.nummer}-1-lille.webp`}
-            alt={`spktrm ${smykke.nummer} ${smykke.type.toLowerCase()}, ${smykke.metal}`}
-          />
-        </div>
-
-        <figcaption class="etiket billedtekst">
-          spktrm {smykke.nummer} {smykke.type.toLowerCase()}, {smykke.metal}
-        </figcaption>
-      </figure>
-    ))}
+    {smykker.map((smykke) => <Kort smykke={smykke} />)}
   </div>
 
   <div class="arkiv-button">

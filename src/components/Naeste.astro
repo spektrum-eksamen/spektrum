@@ -26,6 +26,7 @@ const { href, ord, tekst } = Astro.props;
   }
 
   .naeste__link {
+    position: relative;
     display: inline-flex;
     gap: var(--s24);
     align-items: baseline;
@@ -48,9 +49,14 @@ const { href, ord, tekst } = Astro.props;
     transition: transform 0.2s ease-out;
   }
 
+  /* Hover: pilen rykker 8 px, og en linje dukker op under (gløden løber hen ad den) */
   @media (hover: hover) {
     .naeste__link:hover .naeste__pil {
       transform: translateX(8px);
+    }
+
+    .naeste__link:hover {
+      box-shadow: 0 1px 0 var(--dyb-vin);
     }
   }
 

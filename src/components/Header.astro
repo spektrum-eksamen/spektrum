@@ -1,6 +1,6 @@
 ---
 import Pil from './Pil.astro';
-// Header: logo + menu. Den aktive side har en linje over ordet.
+// Header: logo + menu
 // Mobil: menuen er et <details>-element, så den åbner og lukker uden JavaScript.
 import Logo from './Logo.astro';
 
@@ -87,7 +87,7 @@ const menu = [
     color: var(--vin);
   }
 
-  /* ---------- Mobilmenu ---------- */
+  /*  Mobilmenu  */
 
   .mobilmenu summary {
     padding: var(--s12) 0;
@@ -150,7 +150,7 @@ const menu = [
     color: var(--vin);
   }
 
-  /* ---------- Desktop ---------- */
+  /*  Desktop  */
 
   @media (min-width: 1024px) {
     .header__indre {
@@ -201,9 +201,16 @@ const menu = [
     }
   }
 
-  @media (hover: hover) {
-    .header__nav a:hover {
-      color: var(--vin);
+  /* Hover: en tynd linje over ordet (gløden løber hen ad den) */
+  @media (hover: hover) and (min-width: 1024px) {
+    .header__nav a:not([aria-current='page']):hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--dyb-vin);
     }
   }
 </style>
