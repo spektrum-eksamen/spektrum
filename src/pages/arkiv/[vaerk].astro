@@ -1,0 +1,204 @@
+---
+// Én side pr. smykke, fx /arkiv/spktrm-2026-01/
+import Layout from '../../layouts/Layout.astro';
+import Knap from '../../components/Knap.astro';
+import Link from '../../components/Link.astro';
+import Kort from '../../components/Kort.astro';
+import Sektionslabel from '../../components/Sektionslabel.astro';
+import Trin from '../../components/Trin.astro';
+import Henvisning from '../../components/Henvisning.astro';
+import Naeste from '../../components/Naeste.astro';
+
+// getStaticPaths laver én side for hvert smykke
+export async function getStaticPaths() {
+  const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/smykker?order=aar.desc,nummer.asc";
+  const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
+
+  const options = {
+    headers: {
+      apikey: key,
+    },
+  };
+
+  const smykker = await fetch(url, options).then((res) => res.json());
+
+  return smykker.map((smykke, i) => ({
+       params: { vaerk: `spktrm-${smykke.nummer}` },
+    props: {
+      smykke: smykke,
+      // Næste smykke i arkivet (efter det sidste kommer det første igen)
+      naeste: smykker[i + 1] || smykker[0],
+      // Op til 4 andre smykker fra samme år
+      flere: smykker.filter((s) => s.aar === smykke.aar && s.nummer !== smykke.nummer).slice(0, 4),
+    },
+  }));
+}
+
+const { smykke, naeste, flere } = Astro.props;
+
+// Stien til smykkets fotos, fx /images/arkiv/2026/spktrm-2026-01
+const foto = `/images/arkiv/${smykke.aar}/spktrm-${smykke.nummer}`;
+---
+
+<Layout titel={`SPKTRM ${smykke.nummer}`} aktiv="Arkiv" beskrivelse={`SPKTRM ${smykke.nummer}: ${smykke.type.toLowerCase()} i ${smykke.metal}, lavet i hånden af Jonas Lykholt i ${smykke.aar}.`}>
+  <section class="ramme">
+    <nav class="brodkrumme etiket" aria-label="Brødkrumme">
+      <Link href="/arkiv/" pil={false}>Arkiv</Link>
+      <span aria-hidden="true">/</span>
+      <Link href={`/arkiv/#aar-${smykke.aar}`} pil={false}>{smykke.aar}</Link>
+    </nav>
+
+    <div class="vaerk">
+      <div class="vaerk__galleri">
+        <div class="foto foto--4x5 lys lys--altid">
+          <img src={`${foto}-1.webp`} alt={`SPKTRM ${smykke.nummer}, ${smykke.type.toLowerCase()} i ${smykke.metal}`} width="800" height="1000" />
+        </div>
+
+        <div class="vaerk__smaa">
+          <div class="foto foto--4x5">
+            <img src={`${foto}-2.webp`} alt={`SPKTRM ${smykke.nummer}, foto 2`} width="400" height="500" loading="lazy" />
+          </div>
+          <div class="foto foto--4x5">
+            <img src={`${foto}-3.webp`} alt={`SPKTRM ${smykke.nummer}, foto 3`} width="400" height="500" loading="lazy" />
+          </div>
+          <div class="foto foto--4x5">
+            <img src={`${foto}-4.webp`} alt={`SPKTRM ${smykke.nummer}, foto 4`} width="400" height="500" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="vaerk__info">
+        <div class="titel">
+          <h1 class="h1">SPKTRM {smykke.nummer}</h1>
+          <p class="h3">{smykke.type}, {smykke.metal}</p>
+          <p class="tag etiket">Solgt</p>
+        </div>
+
+        <p class="intro">Smykket er lavet til én bestemt person. Vil du have noget i samme ånd, så sig hej.</p>
+
+        <dl class="tabel">
+          <div><dt>Type</dt><dd>{smykke.type}</dd></div>
+          <div><dt>Metal</dt><dd>{smykke.metal}</dd></div>
+          <div><dt>År</dt><dd>{smykke.aar}</dd></div>
+          <div><dt>Status</dt><dd>Solgt, lavet til én kunde</dd></div>
+        </dl>
+
+        <Knap href="/sig-hej/" type="udfyldt">Sig hej</Knap>
+        <Henvisning />
+      </div>
+    </div>
+  </section>
+
+  <Trin />
+
+  <section class="ramme historie">
+    <h2 class="h2">Historien bag formen</h2>
+
+    <dl class="historie__svar">
+      <div>
+        <dt class="h3">Hvornår blev det lavet?</dt>
+        <dd>I {smykke.aar}. Smykket blev vist på Spektrums Instagram samme år.</dd>
+      </div>
+      <div>
+        <dt class="h3">Hvad er det lavet af?</dt>
+        <dd>{smykke.metal}, formet og poleret i hånden af Jonas i København.</dd>
+      </div>
+      <div>
+        <dt class="h3">Hvem er det lavet til?</dt>
+        <dd>Én bestemt person, i dialog med Jonas. Derfor er det solgt.</dd>
+      </div>
+      <div>
+        <dt class="h3">Kan jeg få noget lignende?</dt>
+        <dd>Ja. Nævn SPKTRM {smykke.nummer}, når du siger hej, så tager Jonas udgangspunkt i det.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="ramme">
+    <Sektionslabel>Flere fra {smykke.aar}</Sektionslabel>
+    <div class="swipe">
+      {flere.map((s) => <Kort smykke={s} />)}
+    </div>
+  </section>
+
+  <Naeste href={`/arkiv/spktrm-${naeste.nummer}/`} ord={`SPKTRM ${naeste.nummer}`} tekst="Næste smykke i arkivet." />
+</Layout>
+
+<style>
+  .vaerk {
+    display: grid;
+    gap: var(--s32);
+  }
+
+  .vaerk__galleri {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .vaerk__smaa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s24);
+  }
+
+  .vaerk__info {
+    display: grid;
+    gap: var(--s24);
+    justify-items: start;
+    align-content: start;
+  }
+
+  .vaerk__info .tabel {
+    width: 100%;
+  }
+
+  /* Historien bag formen: linje over, spørgsmål og svar under hinanden */
+  .historie {
+    display: grid;
+    gap: var(--overskrift-til-indhold);
+  }
+
+  .historie .h2 {
+    border-top: var(--linje);
+    padding-top: 40px;
+  }
+
+  .historie__svar div {
+    display: grid;
+    gap: var(--s8);
+    padding: var(--s16) 0;
+    border-bottom: var(--linje);
+  }
+
+  @media (min-width: 1024px) {
+    .vaerk {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+    }
+
+    .vaerk__galleri {
+      grid-column: 1 / 7;
+    }
+
+    .vaerk__info {
+      grid-column: 8 / 13;
+    }
+
+    .historie {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+      border-top: var(--linje);
+      padding-top: 40px;
+    }
+
+    .historie .h2 {
+      grid-column: 1 / 6;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .historie__svar {
+      grid-column: 7 / 13;
+    }
+  }
+</style>

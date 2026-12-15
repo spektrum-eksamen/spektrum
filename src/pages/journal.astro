@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Sektionslabel from '../components/Sektionslabel.astro';
+import Naeste from '../components/Naeste.astro';
+---
+
+<Layout titel="Journal" aktiv="Journal" beskrivelse="Noter fra Jonas Lykholts værksted om sten, form og de smykker, der bliver lavet.">
+  <section class="ramme">
+    <div class="sidetop">
+      <div class="titel">
+        <h1 class="h1">Journal</h1>
+      </div>
+      <p class="intro">Noter fra værkstedet. Om sten, form og de smykker, der bliver lavet.</p>
+    </div>
+  </section>
+
+  <section class="ramme">
+    <Sektionslabel>Seneste indlæg</Sektionslabel>
+    <article class="seneste">
+      <div class="foto foto--4x5 lys lys--altid seneste__foto">
+        <img src="/images/site/journal-hoved.webp" alt="En ring med rød sten på en slidt værkbænk" width="900" height="720" />
+      </div>
+      <div class="seneste__tekst">
+        <div class="titel">
+          <p class="etiket">Værkstedet, 2026</p>
+          <h2 class="h2">Nogle gange viser stenen selv vejen</h2>
+        </div>
+        <p>Andre gange tager det længere tid, og et smykke bliver lavet om, før det ender der, hvor det hører hjemme.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="ramme">
+    <Sektionslabel>Flere indlæg</Sektionslabel>
+    <ul class="liste">
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2026/spktrm-2026-10-3.webp" alt="Detalje af SPKTRM 2026-10" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">Sten, 2026</p>
+          <h3 class="h3">En farverig og kraftfuld sten</h3>
+        </div>
+      </li>
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2026/spktrm-2026-11-3.webp" alt="Detalje af SPKTRM 2026-11" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">Nyt smykke, 2026</p>
+          <h3 class="h3">Tæt på kroppen</h3>
+        </div>
+      </li>
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2025/spktrm-2025-03-3.webp" alt="Detalje af SPKTRM 2025-03" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">Pleje, 2026</p>
+          <h3 class="h3">Et smykke holder over tid</h3>
+        </div>
+      </li>
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2025/spktrm-2025-06-3.webp" alt="Detalje af SPKTRM 2025-06" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">Værkstedet, 2025</p>
+          <h3 class="h3">Indtil formen føles rigtig</h3>
+        </div>
+      </li>
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2024/spktrm-2024-04-3.webp" alt="Detalje af SPKTRM 2024-04" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">I dialog, 2025</p>
+          <h3 class="h3">Sammen finder de en retning</h3>
+        </div>
+      </li>
+      <li class="indlaeg">
+        <div class="foto foto--4x5">
+          <img src="/images/arkiv/2023/spktrm-2023-05-3.webp" alt="Detalje af SPKTRM 2023-05" width="600" height="750" loading="lazy" />
+        </div>
+        <div class="titel">
+          <p class="etiket">Arkivet, 2024</p>
+          <h3 class="h3">Fra voks til sølv</h3>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <Naeste href="/om/" ord="Om Jonas" tekst="Hvorfor Spektrum findes." />
+</Layout>
+
+<style>
+  .seneste {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .seneste__tekst {
+    display: grid;
+    gap: var(--s16);
+    align-content: start;
+  }
+
+  /* Mobil: lille foto ved siden af teksten */
+  .liste {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .indlaeg {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: var(--s16);
+  }
+
+  /* Desktop: stort foto til venstre, 3 kolonner i listen */
+  @media (min-width: 1024px) {
+    .seneste {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+    }
+
+    .seneste__foto {
+      grid-column: 1 / 8;
+      aspect-ratio: 737 / 590;
+    }
+
+    .seneste__tekst {
+      grid-column: 9 / 13;
+      gap: var(--s24);
+    }
+
+    .liste {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s48) var(--s24);
+    }
+
+    .indlaeg {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
