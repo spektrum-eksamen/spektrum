@@ -1,94 +1,85 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Link from '../components/Link.astro';
 import Naeste from '../components/Naeste.astro';
 ---
 
-
 <Layout titel="Spørgsmål og svar" beskrivelse="Svar på det praktiske: bestilling, ringstørrelse, sølv og guld, pleje og levering.">
-  <section class="faq-intro ramme">
-    <div class="titel">
-      <p class="etiket">forum</p>
-      <h1 class="h1">spørgsmål og svar</h1>
-    </div>
+  <section class="ramme">
+    <nav class="brodkrumme etiket" aria-label="Brødkrumme">
+      <Link href="/" pil={false}>Forside</Link>
+    </nav>
 
-    <p class="intro">
-      Det praktiske. Står dit spørgsmål ikke her, så sig hej.
-    </p>
-  </section>
-
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">Bestilling</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan bestiller jeg et smykke?</summary>
-        <p>Sig hej via formularen med en idé, et nummer fra arkivet eller noget, du ikke helt ved endnu. Så tager Jonas den derfra.</p>
-      </details>
-
-      <details>
-        <summary>Kan jeg købe et smykke fra arkivet?</summary>
-        <p>Nej. Alle smykker i arkivet er solgt og lavet til én person. Du kan bruge et nummer som udgangspunkt for noget nyt.</p>
-      </details>
-
-      <details>
-        <summary>Hvad koster et smykke?</summary>
-        <p>Prisen afhænger af metal og sten. Sig hej, så får du et bud.</p>
-      </details>
+    <div class="sidetop">
+      <div class="titel">
+        <h1 class="h1">Spørgsmål og svar</h1>
+      </div>
+      <p class="intro">Det praktiske. Står dit spørgsmål ikke her, så sig hej.</p>
     </div>
   </section>
 
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">Størrelse</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan finder jeg min ringstørrelse?</summary>
-        <p>Mål indersiden af en ring, der passer dig, eller kom forbi værkstedet. Jonas hjælper dig, hvis du er i tvivl.</p>
-      </details>
-
-      <details>
-        <summary>Laver Jonas andet end ringe?</summary>
-        <p>Ja. Arkivet rummer også halskæder, armbånd og øreringe.</p>
-      </details>
+  <!-- Alle grupper i én sektion, så der er 48 px mellem grupperne  -->
+  <section class="ramme grupper">
+    <div class="gruppe">
+      <h2 class="etiket">Bestilling</h2>
+      <div class="liste">
+          <details>
+            <summary class="h3">Hvordan bestiller jeg et smykke?<span aria-hidden="true">+</span></summary>
+            <p>Sig hej via formularen med en idé, et nummer fra arkivet eller noget, du ikke helt ved endnu. Så tager Jonas den derfra.</p>
+          </details>
+          <details>
+            <summary class="h3">Kan jeg købe et smykke fra arkivet?<span aria-hidden="true">+</span></summary>
+            <p>Nej. Alle smykker i arkivet er solgt og lavet til én person. Du kan bruge et nummer som udgangspunkt for noget nyt.</p>
+          </details>
+          <details>
+            <summary class="h3">Hvad koster et smykke?<span aria-hidden="true">+</span></summary>
+            <p>Prisen afhænger af metal og sten. Sig hej, så får du et bud.</p>
+          </details>
+      </div>
     </div>
-  </section>
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">Sølv og guld</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvilke metaller arbejder Jonas med?</summary>
-        <p>Sølv 925 og guld.</p>
-      </details>
-
-      <details>
-        <summary>Kan et gammelt smykke blive til et nyt?</summary>
-        <p>Ofte, ja. Nævn det i din besked, så ser Jonas på det.</p>
-      </details>
+    <div class="gruppe">
+      <h2 class="etiket">Størrelse</h2>
+      <div class="liste">
+          <details>
+            <summary class="h3">Hvordan finder jeg min ringstørrelse?<span aria-hidden="true">+</span></summary>
+            <p>Mål indersiden af en ring, der passer dig, eller kom forbi værkstedet. Jonas hjælper dig, hvis du er i tvivl.</p>
+          </details>
+          <details>
+            <summary class="h3">Laver Jonas andet end ringe?<span aria-hidden="true">+</span></summary>
+            <p>Ja. Arkivet rummer også halskæder, armbånd og øreringe.</p>
+          </details>
+      </div>
     </div>
-  </section>
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">Pleje</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan passer jeg på sølv?</summary>
-        <p>Bær det. Sølv holder sig bedst, når det bliver brugt. Puds med en blød klud, og opbevar det tørt.</p>
-      </details>
+    <div class="gruppe">
+      <h2 class="etiket">Sølv og guld</h2>
+      <div class="liste">
+          <details>
+            <summary class="h3">Hvilke metaller arbejder Jonas med?<span aria-hidden="true">+</span></summary>
+            <p>Sølv 925 og guld.</p>
+          </details>
+          <details>
+            <summary class="h3">Kan et gammelt smykke blive til et nyt?<span aria-hidden="true">+</span></summary>
+            <p>Ofte, ja. Nævn det i din besked, så ser Jonas på det.</p>
+          </details>
+      </div>
     </div>
-  </section>
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">Levering</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvor bliver smykkerne lavet?</summary>
-        <p>I hånden af Jonas i hans værksted i København.</p>
-      </details>
+    <div class="gruppe">
+      <h2 class="etiket">Pleje</h2>
+      <div class="liste">
+          <details>
+            <summary class="h3">Hvordan passer jeg på sølv?<span aria-hidden="true">+</span></summary>
+            <p>Bær det. Sølv holder sig bedst, når det bliver brugt. Puds med en blød klud, og opbevar det tørt.</p>
+          </details>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h2 class="etiket">Levering</h2>
+      <div class="liste">
+          <details>
+            <summary class="h3">Hvor bliver smykkerne lavet?<span aria-hidden="true">+</span></summary>
+            <p>I hånden af Jonas i hans værksted i København.</p>
+          </details>
+      </div>
     </div>
   </section>
 
@@ -96,28 +87,31 @@ import Naeste from '../components/Naeste.astro';
 </Layout>
 
 <style>
-  .faq-intro {
+  /* Grupper 48 px fra hinanden, label 16 px over spørgsmålene */
+  .grupper {
     display: grid;
-    gap: var(--s24);
+    gap: var(--s48);
   }
 
-  .faq-kategori {
+  .gruppe {
     display: grid;
-    gap: var(--s24);
+    gap: var(--s16);
+  }
+
+  /* Linje over listen og under hvert spørgsmål */
+  .liste {
+    border-top: var(--linje);
   }
 
   details {
-    border-top: var(--linje);
-    padding: var(--s24) 0;
+    border-bottom: var(--linje);
   }
 
   summary {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: var(--s16);
-    font-family: var(--mono);
-    text-transform: uppercase;
+    padding: var(--s16) 0;
     cursor: pointer;
     list-style: none;
   }
@@ -126,23 +120,28 @@ import Naeste from '../components/Naeste.astro';
     display: none;
   }
 
-  summary::after {
-    content: "+";
-  }
-
-  details[open] summary::after {
-    content: "−";
+  /* + bliver til × når svaret er åbent */
+  details[open] summary span {
+    transform: rotate(45deg);
   }
 
   details p {
-    margin-top: var(--s16);
+    padding-bottom: var(--s16);
   }
 
-
+  /* Desktop: label i kolonne 1–4, spørgsmål i kolonne 5–12 */
   @media (min-width: 1024px) {
-    .faq-kategori {
-      grid-template-columns: 1fr 3fr;
-      gap: var(--s48);
+    .gruppe {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+    }
+
+    .gruppe h2 {
+      grid-column: 1 / 5;
+    }
+
+    .liste {
+      grid-column: 5 / 13;
     }
   }
 </style>
