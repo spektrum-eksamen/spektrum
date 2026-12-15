@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Knap from '../components/Knap.astro';
+import Link from '../components/Link.astro';
+import Sektionslabel from '../components/Sektionslabel.astro';
 
 // Hent smykkerne til forsiden fra Supabase
 const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/smykker?paa_forsiden=eq.true&order=nummer.asc";
@@ -47,15 +50,14 @@ console.log(smykker);
       og tillægger værdi.
     </p>
 
-    <a href="/arkiv" class="hero-button knap knap--omrids">
-      se arkivet
-      <span class="knap__pil">→</span>
-    </a>
+    <Knap href="/arkiv/" type="omrids">
+  se arkivet
+</Knap>
   </div>
 </section>
 <section class="fra-arkiv ramme">
   <div class="titel">
-    <p class="etiket">fra arkivet</p>
+    <Sektionslabel>fra arkivet</Sektionslabel>
     <h2 class="h2">seneste smykker</h2>
   </div>
 
@@ -76,10 +78,11 @@ console.log(smykker);
     ))}
   </div>
 
-  <a href="/arkiv" class="arkiv-button link">
+  <div class="arkiv-button">
+  <Link href="/arkiv/">
     se hele arkivet
-    <span class="link__pil">→</span>
-  </a>
+  </Link>
+</div>
 </section>
 
 <section class="citat-sektion ramme">
@@ -95,7 +98,7 @@ console.log(smykker);
 </section>
 		
 <section class="fra-journalen ramme">
-  <h2 class="etiket">fra journalen</h2>
+  <Sektionslabel>fra journalen</Sektionslabel>
 
   <div class="journal-grid">
     <div class="foto journal-foto">
@@ -113,10 +116,11 @@ console.log(smykker);
         nogle gange viser stenen selv vejen.
       </h3>
 
-      <a href="" class="link">
-        læs indlægget
-        <span class="link__pil">→</span>
-      </a>
+      <div>
+  <Link href="">
+    læs indlægget
+  </Link>
+</div>
     </div>
   </div>
 </section>
@@ -125,10 +129,11 @@ console.log(smykker);
     nogle smykker begynder med en samtale.
   </h2>
 
-  <a href="/sigHej" class="sigHej-button knap knap--udfyldt">
+  <div class="sigHej-button">
+  <Knap href="/sigHej/" type="udfyldt">
     sig hej
-    <span class="knap__pil">→</span>
-  </a>
+  </Knap>
+</div>
 </section>
 </Layout>
 
@@ -183,21 +188,16 @@ console.log(smykker);
     gap: var(--s16);
   }
 
-  .journal-tekst .link {
-    justify-self: start;
-  }
+.kontakt {
+  display: grid;
+  gap: var(--s24);
+  border-top: var(--linje);
+  padding-top: var(--s24);
+}
 
-  .kontakt {
-    display: grid;
-    gap: var(--s24);
-  }
-
-  .fra-arkiv,
-  .fra-journalen,
-  .kontakt {
-    border-top: var(--linje);
-    padding-top: var(--s24);
-  }
+  .sigHej-button {
+  width: 100%;
+}
 
   @media (min-width: 1024px) {
     .hero {
@@ -230,7 +230,8 @@ console.log(smykker);
     }
 
     .sigHej-button {
-      justify-self: end;
-    }
+  width: auto;
+  justify-self: end;
+}
   }
 </style>
