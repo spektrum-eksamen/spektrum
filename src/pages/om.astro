@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Knap from '../components/Knap.astro';
+import Sektionslabel from '../components/Sektionslabel.astro';
 ---
 
 <Layout titel="Om Jonas" beskrivelse="Jonas Lykholt laver håndlavede smykker i København. Læs om processen fra voks til polering." aktiv="Om">
@@ -52,7 +54,7 @@ import Layout from '../layouts/Layout.astro';
 
 
   <section class="processen ramme">
-    <h2 class="etiket">processen</h2>
+    <Sektionslabel>processen</Sektionslabel>
 
     <div class="proces-billeder">
       <div class="foto">
@@ -120,7 +122,7 @@ import Layout from '../layouts/Layout.astro';
 
 
   <section class="i-dialog ramme">
-    <h2 class="etiket">i dialog</h2>
+   <Sektionslabel>i dialog</Sektionslabel>
 
     <div class="dialog-grid">
       <div class="foto foto--4x5 lys dialog-foto">
@@ -146,10 +148,9 @@ import Layout from '../layouts/Layout.astro';
           med den æstetik, der kendetegner Spektrum.
         </p>
 
-        <a href="/sig-hej/" class="sigHej-button knap knap--udfyldt">
-          sig hej
-          <span class="knap__pil">→</span>
-        </a>
+        <Knap href="/sig-hej/" type="udfyldt">
+  sig hej
+</Knap>
       </div>
     </div>
   </section>
@@ -218,12 +219,6 @@ import Layout from '../layouts/Layout.astro';
     display: grid;
     gap: var(--s24);
     align-content: start;
-  }
-
-  .processen,
-  .i-dialog {
-    border-top: var(--linje);
-    padding-top: var(--s32);
   }
 
   @media (min-width: 1024px) {

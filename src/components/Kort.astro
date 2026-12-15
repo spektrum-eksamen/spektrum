@@ -1,15 +1,13 @@
 ---
 // Arkivkort: foto 4:5, nummer og type. Hover (kun mus): billedet zoomer let,
 // linjen vokser, og lyset glider over.
-import { billedeAf, linkTil } from '../lib/data.js';
-
 const { smykke, lazy = true } = Astro.props;
 ---
 
-<a class="kort" href={linkTil(smykke)} data-type={smykke.type} data-aar={smykke.aar}>
+<a class="kort" href={`/arkiv/spktrm-${smykke.nummer}/`} data-type={smykke.type} data-aar={smykke.aar}>
   <div class="foto foto--4x5 kort__foto">
     <img
-      src={billedeAf(smykke, 1, true)}
+      src={`/images/arkiv/${smykke.aar}/spktrm-${smykke.nummer}-1-lille.webp`}
       alt={`SPKTRM ${smykke.nummer}, ${smykke.type.toLowerCase()} i ${smykke.metal}`}
       width="640"
       height="800"
