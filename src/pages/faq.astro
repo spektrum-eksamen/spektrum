@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Naeste from '../components/Naeste.astro';
+
+// Hent spørgsmål og svar fra Supabase 
+const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/faq?order=sortering.asc";
+const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const faq = await fetch(url, options).then((res) => res.json());
+
+// Gruppernes navne, hver kun én gang (Bestilling, Størrelse ...)
+const grupper = [...new Set(faq.map((spoergsmaal) => spoergsmaal.gruppe))];
+---
+
+
+<Layout titel="Spørgsmål og svar" beskrivelse="Svar på det praktiske: bestilling, ringstørrelse, sølv og guld, pleje og levering.">
+  <section class="faq-intro ramme">
+    <div class="titel">
+      <p class="etiket">forum</p>
+      <h1 class="h1">spørgsmål og svar</h1>
+    </div>
+
+    <p class="intro">
+      Det praktiske. Står dit spørgsmål ikke her, så sig hej.
+    </p>
+  </section>
+
+
+  {grupper.map((gruppe) => (
+    <section class="faq-kategori ramme">
+      <h2 class="etiket">{gruppe}</h2>
+
+      <div class="faq-liste">
+        {faq.filter((spoergsmaal) => spoergsmaal.gruppe === gruppe).map((spoergsmaal) => (
+          <details>
+            <summary>{spoergsmaal.spoergsmaal}</summary>
+            <p>{spoergsmaal.svar}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <Naeste href="/sig-hej/" ord="Sig hej" tekst="Fandt du ikke svaret? Skriv til Jonas." />
+</Layout>
+
+<style>
+  .faq-intro {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  .faq-kategori {
+    display: grid;
+    gap: var(--s24);
+  }
+
+  details {
+    border-top: var(--linje);
+    padding: var(--s24) 0;
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s16);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    margin-top: var(--s16);
+  }
+
+
+  @media (min-width: 1024px) {
+    .faq-kategori {
+      grid-template-columns: 1fr 3fr;
+      gap: var(--s48);
+    }
+  }
+</style>
