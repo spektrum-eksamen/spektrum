@@ -4,16 +4,18 @@ import Knap from '../components/Knap.astro';
 import Sektionslabel from '../components/Sektionslabel.astro';
 ---
 
-<Layout>
+<Layout titel="Om Jonas" beskrivelse="Jonas Lykholt laver håndlavede smykker i København. Læs om processen fra voks til polering." aktiv="Om">
   <section class="om-jonas ramme">
     <h1 class="h1">om jonas</h1>
 
     <div class="jonas-grid">
       <figure>
-        <div class="foto foto--4x5">
+        <div class="foto foto--4x5 lys lys--altid">
           <img
             class="jonas-img"
-            src=""
+            src="/images/site/portraet-jonas.webp"
+            width="800"
+            height="1000"
             alt="Portræt af Jonas Lykholt i hans værksted"
           />
         </div>
@@ -58,7 +60,10 @@ import Sektionslabel from '../components/Sektionslabel.astro';
       <div class="foto">
         <img
           class="proces1-img"
-          src=""
+          src="/images/site/om-proces-1.webp"
+          width="1000"
+          height="800"
+          loading="lazy"
           alt="Bearbejdning af smykker i værkstedet"
         />
       </div>
@@ -66,7 +71,10 @@ import Sektionslabel from '../components/Sektionslabel.astro';
       <div class="foto">
         <img
           class="proces2-img"
-          src=""
+          src="/images/site/om-proces-2.webp"
+          width="1000"
+          height="800"
+          loading="lazy"
           alt="Jonas arbejder med smykkernes voksmodeller"
         />
       </div>
@@ -117,10 +125,13 @@ import Sektionslabel from '../components/Sektionslabel.astro';
    <Sektionslabel>i dialog</Sektionslabel>
 
     <div class="dialog-grid">
-      <div class="foto foto--4x5 dialog-foto">
+      <div class="foto foto--4x5 lys dialog-foto">
         <img
           class="dialog-img"
-          src=""
+          src="/images/site/om-dialog.webp"
+          width="1000"
+          height="1340"
+          loading="lazy"
           alt="Håndlavet sølvring med en mørk sten"
         />
       </div>
@@ -137,7 +148,7 @@ import Sektionslabel from '../components/Sektionslabel.astro';
           med den æstetik, der kendetegner Spektrum.
         </p>
 
-        <Knap href="/sigHej/" type="udfyldt">
+        <Knap href="/sig-hej/" type="udfyldt">
   sig hej
 </Knap>
       </div>

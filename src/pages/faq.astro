@@ -1,9 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Naeste from '../components/Naeste.astro';
+
+// Hent spørgsmål og svar fra Supabase 
+const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/faq?order=sortering.asc";
+const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const faq = await fetch(url, options).then((res) => res.json());
+
+// Gruppernes navne, hver kun én gang (Bestilling, Størrelse ...)
+const grupper = [...new Set(faq.map((spoergsmaal) => spoergsmaal.gruppe))];
 ---
 
-<Layout>
+
+<Layout titel="Spørgsmål og svar" beskrivelse="Svar på det praktiske: bestilling, ringstørrelse, sølv og guld, pleje og levering.">
   <section class="faq-intro ramme">
     <div class="titel">
       <p class="etiket">forum</p>
@@ -11,96 +27,27 @@ import Naeste from '../components/Naeste.astro';
     </div>
 
     <p class="intro">
-      Det praktiske. Finder du ikke dit spørgsmål her, så sig hej.
+      Det praktiske. Står dit spørgsmål ikke her, så sig hej.
     </p>
   </section>
 
 
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">bestilling</h2>
+  {grupper.map((gruppe) => (
+    <section class="faq-kategori ramme">
+      <h2 class="etiket">{gruppe}</h2>
 
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan bestiller jeg et smykke?</summary>
-        <p>Kontakt Jonas for at høre mere om bestilling af et smykke.</p>
-      </details>
+      <div class="faq-liste">
+        {faq.filter((spoergsmaal) => spoergsmaal.gruppe === gruppe).map((spoergsmaal) => (
+          <details>
+            <summary>{spoergsmaal.spoergsmaal}</summary>
+            <p>{spoergsmaal.svar}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
 
-      <details>
-        <summary>Kan jeg købe et smykke fra arkivet?</summary>
-        <p>Kontakt Jonas for information om smykker fra arkivet.</p>
-      </details>
-
-      <details>
-        <summary>Hvad koster et smykke?</summary>
-        <p>Prisen afhænger af smykkets design og materialer.</p>
-      </details>
-    </div>
-  </section>
-
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">størrelse</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan finder jeg min ringstørrelse?</summary>
-        <p>Kontakt Jonas for hjælp til at finde din ringstørrelse.</p>
-      </details>
-
-      <details>
-        <summary>Laver Jonas andet end ringe?</summary>
-        <p>Jonas arbejder med forskellige typer af smykker.</p>
-      </details>
-    </div>
-  </section>
-
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">pleje og guld</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvilke metaller arbejder Jonas med?</summary>
-        <p>Kontakt Jonas for information om de forskellige materialer.</p>
-      </details>
-
-      <details>
-        <summary>Kan et gammelt smykke blive til et nyt?</summary>
-        <p>Kontakt Jonas for at høre om mulighederne for at omarbejde et gammelt smykke.</p>
-      </details>
-    </div>
-  </section>
-
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">pleje</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvordan passer jeg på sølv?</summary>
-        <p>Kontakt Jonas for gode råd om pleje af sølvsmykker.</p>
-      </details>
-    </div>
-  </section>
-
-
-  <section class="faq-kategori ramme">
-    <h2 class="etiket">levering</h2>
-
-    <div class="faq-liste">
-      <details>
-        <summary>Hvor bliver smykkerne lavet?</summary>
-        <p>Kontakt Jonas for mere information om produktionen.</p>
-      </details>
-    </div>
-  </section>
-
-
- <Naeste
-  href="/sigHej/"
-  ord="Sig hej"
-  tekst="Fandt du ikke svaret? Skriv til Jonas."
-/>
+  <Naeste href="/sig-hej/" ord="Sig hej" tekst="Fandt du ikke svaret? Skriv til Jonas." />
 </Layout>
 
 <style>
@@ -145,6 +92,7 @@ import Naeste from '../components/Naeste.astro';
   details p {
     margin-top: var(--s16);
   }
+
 
   @media (min-width: 1024px) {
     .faq-kategori {

@@ -25,20 +25,21 @@
   margin-top: var(--s16);
 }
 
-/* Lyset: en langsom stribe, der glider hen over billedet.
-   "lys" = kun desktop. "lys lys--altid" = også mobil (sidens første store billede). */
+/* Lyset: en langsom, skrå stribe, der glider hen over billedet.
+   "lys" = kun desktop. "lys lys--altid" = også mobil (sidens første store billede).
+   */
 .lys::after {
-  content: '';
+  content: "";
   position: absolute;
   top: -20%;
   bottom: -20%;
-  left: -60%;
+  left: -90%;
   width: 40%;
-  background: linear-gradient(100deg, transparent, var(--gloed), transparent);
+  background: linear-gradient(90deg, transparent, var(--gloed), transparent);
   mix-blend-mode: soft-light;
   pointer-events: none;
   display: none;
-  animation: lys 24s ease-in-out 3s infinite;
+  animation: lys 27s ease-in-out infinite;
 }
 
 .lys--altid::after {
@@ -51,9 +52,15 @@
   }
 }
 
+/* 0–89 % (24 s): striben glider skråt over billedet. 89–100 % (3 s): pause. */
 @keyframes lys {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(450%); }
+  0% {
+    transform: translateX(0) skewX(-20deg);
+  }
+  89%,
+  100% {
+    transform: translateX(550%) skewX(-20deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
