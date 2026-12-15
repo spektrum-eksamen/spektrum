@@ -1,21 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Naeste from '../components/Naeste.astro';
-
-// Hent spørgsmål og svar fra Supabase 
-const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/faq?order=sortering.asc";
-const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
-
-const options = {
-  headers: {
-    apikey: key,
-  },
-};
-
-const faq = await fetch(url, options).then((res) => res.json());
-
-// Gruppernes navne, hver kun én gang (Bestilling, Størrelse ...)
-const grupper = [...new Set(faq.map((spoergsmaal) => spoergsmaal.gruppe))];
 ---
 
 
@@ -32,20 +17,80 @@ const grupper = [...new Set(faq.map((spoergsmaal) => spoergsmaal.gruppe))];
   </section>
 
 
-  {grupper.map((gruppe) => (
-    <section class="faq-kategori ramme">
-      <h2 class="etiket">{gruppe}</h2>
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">Bestilling</h2>
 
-      <div class="faq-liste">
-        {faq.filter((spoergsmaal) => spoergsmaal.gruppe === gruppe).map((spoergsmaal) => (
-          <details>
-            <summary>{spoergsmaal.spoergsmaal}</summary>
-            <p>{spoergsmaal.svar}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  ))}
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan bestiller jeg et smykke?</summary>
+        <p>Sig hej via formularen med en idé, et nummer fra arkivet eller noget, du ikke helt ved endnu. Så tager Jonas den derfra.</p>
+      </details>
+
+      <details>
+        <summary>Kan jeg købe et smykke fra arkivet?</summary>
+        <p>Nej. Alle smykker i arkivet er solgt og lavet til én person. Du kan bruge et nummer som udgangspunkt for noget nyt.</p>
+      </details>
+
+      <details>
+        <summary>Hvad koster et smykke?</summary>
+        <p>Prisen afhænger af metal og sten. Sig hej, så får du et bud.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">Størrelse</h2>
+
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan finder jeg min ringstørrelse?</summary>
+        <p>Mål indersiden af en ring, der passer dig, eller kom forbi værkstedet. Jonas hjælper dig, hvis du er i tvivl.</p>
+      </details>
+
+      <details>
+        <summary>Laver Jonas andet end ringe?</summary>
+        <p>Ja. Arkivet rummer også halskæder, armbånd og øreringe.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">Sølv og guld</h2>
+
+    <div class="faq-liste">
+      <details>
+        <summary>Hvilke metaller arbejder Jonas med?</summary>
+        <p>Sølv 925 og guld.</p>
+      </details>
+
+      <details>
+        <summary>Kan et gammelt smykke blive til et nyt?</summary>
+        <p>Ofte, ja. Nævn det i din besked, så ser Jonas på det.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">Pleje</h2>
+
+    <div class="faq-liste">
+      <details>
+        <summary>Hvordan passer jeg på sølv?</summary>
+        <p>Bær det. Sølv holder sig bedst, når det bliver brugt. Puds med en blød klud, og opbevar det tørt.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="faq-kategori ramme">
+    <h2 class="etiket">Levering</h2>
+
+    <div class="faq-liste">
+      <details>
+        <summary>Hvor bliver smykkerne lavet?</summary>
+        <p>I hånden af Jonas i hans værksted i København.</p>
+      </details>
+    </div>
+  </section>
 
   <Naeste href="/sig-hej/" ord="Sig hej" tekst="Fandt du ikke svaret? Skriv til Jonas." />
 </Layout>
