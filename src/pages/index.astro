@@ -1,7 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
----
 
+// Hent smykkerne til forsiden fra Supabase
+const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/smykker?paa_forsiden=eq.true&order=nummer.asc";
+const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const smykker = await fetch(url, options).then((res) => res.json());
+console.log(smykker);
+---
 <Layout>
 		<section class="hero ramme">
   <figure>
@@ -48,33 +60,20 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <div class="arkiv-grid swipe">
-    <figure>
-      <div class="foto foto--4x5 lys">
-        <img
-          class="arkiv1-img"
-          src=""
-          alt="spktrm 2026-02 halskæde, sølv 925"
-        />
-      </div>
+    {smykker.map((smykke) => (
+      <figure>
+        <div class="foto foto--4x5 lys">
+          <img
+            src={`/images/arkiv/${smykke.aar}/spktrm-${smykke.nummer}-1-lille.webp`}
+            alt={`spktrm ${smykke.nummer} ${smykke.type.toLowerCase()}, ${smykke.metal}`}
+          />
+        </div>
 
-      <figcaption class="etiket billedtekst">
-        spktrm 2026-02 halskæde, sølv 925
-      </figcaption>
-    </figure>
-
-    <figure>
-      <div class="foto foto--4x5 lys">
-        <img
-          class="arkiv2-img"
-          src=""
-          alt="spktrm 2026-03 ring, sølv 925"
-        />
-      </div>
-
-      <figcaption class="etiket billedtekst">
-        spktrm 2026-03 ring, sølv 925
-      </figcaption>
-    </figure>
+        <figcaption class="etiket billedtekst">
+          spktrm {smykke.nummer} {smykke.type.toLowerCase()}, {smykke.metal}
+        </figcaption>
+      </figure>
+    ))}
   </div>
 
   <a href="/arkiv" class="arkiv-button link">
