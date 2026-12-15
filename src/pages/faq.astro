@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Naeste from '../components/Naeste.astro';
 ---
 
 <Layout>
@@ -95,15 +96,11 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
 
-  <section class="kontakt ramme">
-    <p class="etiket">næste</p>
-
-    <h2 class="h2">
-      <a href="/sigHej/">sig hej →</a>
-    </h2>
-
-    <p>Fandt du ikke svaret? Skriv til Jonas.</p>
-  </section>
+ <Naeste
+  href="/sigHej/"
+  ord="Sig hej"
+  tekst="Fandt du ikke svaret? Skriv til Jonas."
+/>
 </Layout>
 
 <style>
@@ -147,13 +144,6 @@ import Layout from '../layouts/Layout.astro';
 
   details p {
     margin-top: var(--s16);
-  }
-
-  .kontakt {
-    display: grid;
-    gap: var(--s16);
-    border-top: var(--linje);
-    padding-top: var(--s24);
   }
 
   @media (min-width: 1024px) {
