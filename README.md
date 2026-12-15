@@ -31,7 +31,7 @@ Brugeren kan:
 | HTML og CSS   | Semantisk struktur, mobil først, CSS delt i filer efter emne      |
 | JavaScript    | Kun typefilteret i Arkiv                                          |
 | Supabase      | Database med smykkerne (tabellen `smykker`), hentet med `fetch`   |
-| Netlify       | Hosting, formular (Netlify Forms) og automatisk deploy fra GitHub |
+| Netlify       | Hosting og automatisk deploy fra GitHub                           |
 | Git og GitHub | Versionsstyring og samarbejde med branches og pull requests       |
 
 ## Kom i gang
@@ -155,7 +155,7 @@ Når Netlify kører `npm run build`, henter Astro data og laver almindelige HTML
 | Journal  | Seneste indlæg og flere indlæg                        | HTML                                 |
 | Om Jonas | Portræt, processen i fire trin, i dialog              | HTML                                 |
 | FAQ      | Spørgsmål og svar i fem grupper                       | HTML                                 |
-| Sig hej  | Formular og "Sådan foregår det"                       | Netlify Forms                        |
+| Sig hej  | Formular (navn, mail, besked) og "Sådan foregår det"  | HTML                                 |
 
 ## Komponenter
 
@@ -256,7 +256,6 @@ Resten virker uden JavaScript:
 
 - **År i Arkiv:** årene er links til `#aar-2025`. På mobil viser CSS `:target` kun det valgte år.
 - **Mobilmenu og FAQ:** `<details>` og `<summary>` åbner og lukker af sig selv.
-- **Formularen:** Netlify modtager den med `data-netlify="true"`. Et skjult felt (`netlify-honeypot`) fanger spam.
 
 ## CSS
 
