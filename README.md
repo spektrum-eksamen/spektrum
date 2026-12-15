@@ -5,24 +5,24 @@ Multimediedesigner | Erhvervsakademi København | 2026
 
 ## Om projektet
 
-Dette er et eksamensprojekt, hvor vi udvikler en digital
-løsning for et selvstændigt smykkebrand SPEKTRUM.
+Dette er et eksamensprojekt, SPEKTRUM er et eksamensprojekt, hvor vi har udviklet visuel identitet, hjemmeside for et selvstændigt smykkebrand SPEKTRUM.
 
-Formålet er at skabe en hjemmeside, der formidler brandets
-visuelle identitet og håndværk gennem et digitalt smykkearkiv,
-hvor brugeren kan finde inspiration, orientere sig om
-prisestimater og henvende sig om specialdesignede smykker.
+Hjemmesiden er et digitalt arkiv over Jonas' smykker. Alle smykker er solgt og står som inspiration. Sitet er bygget med Astro, mobil først, og indholdet hentes fra Supabase.
+Brugeren kan:
+se arkivet med alle smykker, sorteret efter år, og filtrere på type
+klikke sig videre til en side for hvert smykke
+læse journalen og filtrere indlæggene på år
+læse om Jonas, processen og ofte stillede spørgsmål
+skrive til Jonas i en formular
 
 ## Teknologier
 
-- Astro – webframework
-- HTML – struktur og semantik
-- CSS – styling og responsivt design
-- JavaScript – interaktivitet og funktionalitet
-- Node.js – JavaScript runtime environment
-- npm – package management
-- Git og GitHub – versionsstyring og samarbejde
-- Netlify – hosting og Continuous Deployment
+Astro – statisk site med sider, layout og komponenter med props
+HTML og CSS – semantisk struktur, mobil først, CSS delt i filer efter emne
+JavaScript – kun til filtrene i Arkiv og Journal og til at hente forsidens smykker live
+Supabase – database med smykker, indlæg og FAQ
+Netlify – hosting, formular (Netlify Forms) og automatisk deploy fra GitHub
+Git og GitHub – versionsstyring og samarbejde med branches og pull requests
 
 ## Installation og lokal udvikling
 
@@ -44,6 +44,7 @@ Hjemmesiden kan herefter tilgås på http://localhost:4321.
 | `npm run dev` | Starter udviklingsserveren |
 | `npm run build` | Bygger hjemmesiden til produktion |
 | `npm run preview` | Tester det færdige build lokalt |
+| `npm run pageweight` | Måler sidevægten på alle sider efter build |
 ## Deployment
 
 Projektet hostes på Netlify og er konfigureret med
@@ -57,8 +58,10 @@ Publish directory: `dist`
 
 ## Links
 
-- [Hjemmeside](https://spektrum-eksamen.netlify.app)
-- [GitHub](https://github.com/monataherzadeh/spektrum)
+
+Hjemmeside: https://spektrum-arkiv.netlify.app
+GitHub: https://github.com/spektrum-eksamen/spektrum
+Figma:https://www.figma.com/design/TSLH7XVcKmQPJm1VPQetZX/SPEKTRUM?node-id=490-123&t=x0JEW0CAYzkAiZsq-1
 
 ## Udviklet af
 
