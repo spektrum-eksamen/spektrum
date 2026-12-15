@@ -15,7 +15,16 @@ body {
   line-height: 24px;
 }
 
-h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd {
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
   margin: 0;
 }
 
@@ -59,6 +68,11 @@ a {
 
 .spring-over:focus {
   top: var(--s8);
+}
+
+/* Et element med hidden skjules altid, også når det har sin egen display-regel (fx filtrene i Arkiv) */
+[hidden] {
+  display: none !important;
 }
 
 /* Vis kun på den ene skærmstørrelse (mobil først: skjul desktop-indhold, vis det fra 1024 px).

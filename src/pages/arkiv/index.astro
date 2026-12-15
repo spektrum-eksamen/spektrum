@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Kort from '../../components/Kort.astro';
+import Link from '../../components/Link.astro';
+import Knap from '../../components/Knap.astro';
+import Sektionslabel from '../../components/Sektionslabel.astro';
+import Naeste from '../../components/Naeste.astro';
+
+// Hent alle smykker fra Supabase, nyeste år først
+const url = "https://leaowdvwtgrlbkdnsgjj.supabase.co/rest/v1/smykker?order=aar.desc,nummer.asc";
+const key = "sb_publishable_jXdKC10bz-TBZGb0F-KyLg_Msp2dXrg";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const smykker = await fetch(url, options).then((res) => res.json());
+
+// Årene i arkivet
+const aarListe = [2026, 2025, 2024, 2023];
+---
+
+<Layout titel="Arkiv" aktiv="Arkiv" beskrivelse="Alle smykker Jonas Lykholt har lavet, sorteret efter år. Alle er solgt og kan bruges som inspiration.">
+  <section class="ramme">
+    <div class="sidetop">
+      <div class="titel">
+        <h1 class="h1">Arkiv</h1>
+      </div>
+      <p class="intro">Hvert smykke er lavet til én bestemt person. Arkivet viser, hvad Jonas har lavet, som inspiration til dit eget. Alle er solgt.</p>
+    </div>
+
+    <div class="filtre">
+      <!-- Type: knapperne filtreres med JavaScript nederst -->
+      <div class="filter-raekke" id="filtre">
+        <p class="etiket">Type</p>
+        <ul>
+          <li><button class="filter etiket" aria-pressed="true">Alle</button></li>
+          <li><button class="filter etiket" aria-pressed="false">Ring</button></li>
+          <li><button class="filter etiket" aria-pressed="false">Armbånd</button></li>
+          <li><button class="filter etiket" aria-pressed="false">Halskæde</button></li>
+          <li><button class="filter etiket" aria-pressed="false">Øreringe</button></li>
+        </ul>
+      </div>
+
+      <!-- År: almindelige links til et sted på siden (#aar-2025) -->
+      <div class="filter-raekke">
+        <p class="etiket">År</p>
+        <ul>
+          {aarListe.map((aar) => (
+            <li><a class="filter etiket" href={`#aar-${aar}`}>{aar}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {aarListe.map((aar, i) => (
+    <>
+      <!-- Et foto som pause før det 3. år (kun desktop) -->
+      {i === 2 && (
+        <figure class="ramme pause kun-desktop">
+          <div class="foto pause__foto lys">
+            <img src="/images/site/vaerkbaenk.webp" alt="Hænder i arbejde ved værkbænken" width="1600" height="667" loading="lazy" />
+          </div>
+          <figcaption class="pause__tekst">
+            <p class="etiket">( Fig. 01 ) &nbsp; Værkbænken</p>
+            <blockquote class="citat">„Udtrykket er ofte massivt og organisk.“</blockquote>
+            <p class="etiket">Jonas Lykholt</p>
+          </figcaption>
+        </figure>
+      )}
+
+      <section class="ramme aar" id={`aar-${aar}`}>
+        <div class="aar__titel">
+          <h2 class="h2">{aar}</h2>
+          <p class="etiket">{smykker.filter((smykke) => smykke.aar === aar).length} smykker</p>
+        </div>
+
+        <div class="aar__kort">
+          {smykker.filter((smykke) => smykke.aar === aar).map((smykke) => (
+            <Kort smykke={smykke} />
+          ))}
+        </div>
+
+        <!-- Mobil: link videre til næste år -->
+        {aarListe[i + 1] && (
+          <p class="aar__videre">
+            <Link href={`#aar-${aarListe[i + 1]}`}>{aarListe[i + 1]}</Link>
+          </p>
+        )}
+      </section>
+    </>
+  ))}
+
+  <section class="ramme dit-eget">
+    <Sektionslabel>Dit eget</Sektionslabel>
+    <h2 class="h2">Vil du have noget i samme ånd?</h2>
+    <Knap href="/sig-hej/" type="udfyldt">Sig hej</Knap>
+  </section>
+
+  <Naeste href="/journal/" ord="Journal" tekst="Fra værkstedet: sten, form og proces." />
+</Layout>
+
+<style>
+  /* Linjen og overskriften over hvert år */
+  .aar__titel {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: var(--linje);
+    padding-top: 40px;
+    margin-bottom: var(--overskrift-til-indhold);
+  }
+
+  /* Smykkerne: 2 kolonner på mobil */
+  .aar__kort {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s32) var(--s24);
+  }
+
+  .aar__videre {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--s32);
+  }
+
+  /* Mobil: ét år ad gangen.
+     :target er det år, man har klikket på (#aar-2025).
+     2026 vises fra start, men skjules, når et senere år er valgt. */
+  .aar {
+    display: none;
+  }
+
+  #aar-2026,
+  .aar:target {
+    display: block;
+  }
+
+  #aar-2026:has(~ .aar:target) {
+    display: none;
+  }
+
+  .pause__tekst {
+    display: grid;
+    gap: var(--s16);
+    margin-top: var(--s24);
+    width: 50%;
+  }
+
+  .pause__foto {
+    aspect-ratio: 1440 / 600;
+  }
+
+  .dit-eget .h2 {
+    margin-bottom: var(--overskrift-til-indhold);
+  }
+
+  /* Desktop: alle år under hinanden, 4 kolonner */
+  @media (min-width: 1024px) {
+    .aar,
+    #aar-2026:has(~ .aar:target) {
+      display: block;
+    }
+
+    .aar__kort {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s48) var(--s24);
+    }
+
+    .aar__videre {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Filter: vis kun den type, der står på knappen
+  const knapper = document.querySelectorAll("#filtre button");
+  const alleKort = document.querySelectorAll(".kort");
+
+  knapper.forEach((knap) => knap.addEventListener("click", filtrer));
+
+  function filtrer(e) {
+    const valgt = e.target.textContent; // fx "Ring"
+
+    alleKort.forEach((kort) => {
+      if (valgt == "Alle") {
+        kort.hidden = false;
+      } else {
+        kort.hidden = kort.dataset.type != valgt; // skjul kort af en anden type
+      }
+    });
+
+    // Den valgte knap får linjen over ordet
+    knapper.forEach((knap) => knap.setAttribute("aria-pressed", knap == e.target));
+  }
+</script>
