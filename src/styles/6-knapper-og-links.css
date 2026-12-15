@@ -1,4 +1,4 @@
-/* Pilen (SVG fra Figma). Den skalerer med teksten omkring den. */
+/* Pilen */
 .pil {
   display: inline-block;
   width: 0.7em;
@@ -32,7 +32,9 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
 }
 
 .knap__pil {
@@ -52,8 +54,15 @@
   color: var(--vin);
 }
 
+/* Tryk: dyb vin med papirtekst (begge knapper) */
 .knap:active {
-  transform: scale(0.98);
+  background: var(--dyb-vin);
+  border-color: var(--dyb-vin);
+  color: var(--papir);
+}
+
+.knap__pil {
+  transition: transform 0.2s ease-out;
 }
 
 @media (min-width: 1024px) {
@@ -62,21 +71,46 @@
   }
 }
 
-/* Hover kun på enheder med mus */
+/* Udfyldt knap: et bredt lys glider hen over knappen ved hover */
+.knap--udfyldt::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -118%;
+  width: 109%;
+  background: linear-gradient(90deg, transparent 30%, rgb(254 219 187 / 0.42) 50%, transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Hover kun på enheder med mus. Pilen rykker med det samme, lyset er langsomt. */
 @media (hover: hover) {
-  .knap--udfyldt:hover {
-    background: var(--dyb-vin);
+  .knap:hover .knap__pil {
+    transform: translateX(4px);
   }
 
-  .knap--omrids:hover {
-    background: var(--vin);
-    color: var(--papir);
+  .knap--udfyldt:hover::after {
+    animation: lys-knap 5.8s ease-in-out forwards;
   }
 }
 
-/* ---------- 7. Links ---------- */
+@keyframes lys-knap {
+  0% {
+    left: -118%;
+  }
+  3% {
+    left: -18%;
+  }
+  100% {
+    left: 109%;
+  }
+}
+
+/*  7. Links  */
 
 .link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--s8);
@@ -95,13 +129,6 @@
 .link__pil {
   font-weight: 400;
   font-size: 20px;
-  transition: transform 0.2s ease-out;
-}
-
-@media (hover: hover) {
-  .link:hover .link__pil {
-    transform: translateX(4px);
-  }
 }
 
 /* "Spørgsmål? FAQ →" */
@@ -123,5 +150,70 @@
 @media (min-width: 1024px) {
   .brodkrumme {
     margin-bottom: var(--s48);
+  }
+}
+
+/*  Gløden  */
+
+.link::after,
+.knap--omrids::after,
+.header__nav a::after,
+.filter::after,
+.naeste__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--ild), transparent);
+  box-shadow: 0 0 6px var(--ild);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Gløden ligger på linjen: under links og NÆSTE, over menuen, filtrene og knappen */
+.link::after,
+.naeste__link::after {
+  bottom: -2px;
+}
+
+.knap--omrids::after,
+.header__nav a::after,
+.filter::after {
+  top: -1px;
+}
+
+@media (hover: hover) {
+  .link:hover::after,
+  .knap--omrids:hover::after,
+  .header__nav a:hover::after,
+  .filter:hover::after,
+  .naeste__link:hover::after {
+    animation: gloed 5s ease-in-out forwards;
+  }
+}
+
+@keyframes gloed {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 48px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after,
+  .knap::after,
+  .header__nav a::after,
+  .filter::after,
+  .naeste__link::after {
+    animation: none !important;
   }
 }

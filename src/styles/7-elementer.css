@@ -10,7 +10,7 @@
   margin-bottom: var(--overskrift-til-indhold);
 }
 
-/* ---------- 9. Tabel ---------- */
+/* Tabel */
 
 .tabel {
   border-top: var(--linje);
@@ -36,7 +36,7 @@
   letter-spacing: 0.02em;
 }
 
-/* ---------- 10. Tag ---------- */
+/*  Tag  */
 
 .tag {
   display: inline-block;

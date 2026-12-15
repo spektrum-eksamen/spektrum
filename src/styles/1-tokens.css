@@ -2,14 +2,15 @@
 
 :root {
   /* Farver */
-  --ben: #e6e3de;       /* baggrund */
-  --dyb-vin: #29141b;   /* tekst */
-  --vin: #4a1015;       /* alt, der kan klikkes */
-  --aske: #d3ceca;      /* footer-logo */
-  --papir: #fffbf7;     /* tekst på udfyldt knap */
-  --gloed: #fedbbb;     /* lyset */
+  --ben: #e6e3de; /* baggrund */
+  --dyb-vin: #29141b; /* tekst */
+  --vin: #4a1015; /* alt, der kan klikkes */
+  --aske: #d3ceca; /* footer-logo */
+  --papir: #fffbf7; /* tekst på udfyldt knap */
+  --gloed: #fedbbb; /* lyset */
+  --ild: #e98a4a; /* den lille glød, der løber hen ad linjerne */
 
-  /* Afstande (samme trin som i Figma) */
+  /* Afstande  */
   --s4: 4px;
   --s8: 8px;
   --s12: 12px;
@@ -30,8 +31,8 @@
   --citat: var(--s64);
 
   /* Skrifttyper */
-  --mono: 'DM Mono', ui-monospace, monospace;
-  --sans: 'Work Sans', system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --sans: "Work Sans", system-ui, sans-serif;
 
   --radius: 3px;
   --linje: 0.5px solid var(--dyb-vin);

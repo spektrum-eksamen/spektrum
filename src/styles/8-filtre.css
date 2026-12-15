@@ -36,22 +36,35 @@
   text-decoration: none;
 }
 
-/* Aktivt filter: vin og en linje over ordet (som menuen) */
-.filter[aria-pressed='true'],
-.filter[aria-current='true'] {
+/* Aktivt filter */
+.filter[aria-pressed="true"],
+.filter[aria-current="true"] {
   color: var(--vin);
   font-weight: 500;
 }
 
-.filter[aria-pressed='true']::before,
-.filter[aria-current='true']::before {
-  content: '';
+.filter[aria-pressed="true"]::before,
+.filter[aria-current="true"]::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 2px;
   background: var(--vin);
+}
+
+/* Hover */
+@media (hover: hover) {
+  .filter:not([aria-pressed="true"], [aria-current="true"]):hover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--dyb-vin);
+  }
 }
 
 @media (min-width: 1024px) {
