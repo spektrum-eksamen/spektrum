@@ -28,6 +28,7 @@ const { href, ord, tekst } = Astro.props;
   .naeste__link {
     position: relative;
     display: inline-flex;
+    padding: 2px 0; /* 44 px trykflade */
     gap: var(--s24);
     align-items: baseline;
     margin-top: var(--s8);
@@ -42,6 +43,19 @@ const { href, ord, tekst } = Astro.props;
     letter-spacing: -0.1em;
   }
 
+  /* Linjen under ordet: vokser ud fra midten ved hover, gløden løber hen ad den */
+  .naeste__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--dyb-vin);
+    transform: scaleX(0);
+    transition: transform 0.4s ease-out;
+  }
+
   .naeste__pil {
     font-family: var(--mono);
     font-weight: 300;
@@ -49,14 +63,14 @@ const { href, ord, tekst } = Astro.props;
     transition: transform 0.2s ease-out;
   }
 
-  /* Hover: pilen rykker 8 px, og en linje dukker op under (gløden løber hen ad den) */
+  /* Hover: pilen rykker 8 px, og linjen under vokser ud fra midten */
   @media (hover: hover) {
     .naeste__link:hover .naeste__pil {
       transform: translateX(8px);
     }
 
-    .naeste__link:hover {
-      box-shadow: 0 1px 0 var(--dyb-vin);
+    .naeste__link:hover::before {
+      transform: scaleX(1);
     }
   }
 

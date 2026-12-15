@@ -1,5 +1,4 @@
-/* Nulstilling af browserens standarder, fokus, "gå til indhold" og vis/skjul pr. skærmstørrelse. */
-
+/* Nulstilling af browserens standarder, fokus og vis/skjul pr. skærmstørrelse. */
 *,
 *::before,
 *::after {
@@ -56,20 +55,6 @@ a {
   clip: rect(0 0 0 0);
 }
 
-.spring-over {
-  position: absolute;
-  left: var(--margen);
-  top: -100px;
-  background: var(--vin);
-  color: var(--papir);
-  padding: var(--s12) var(--s16);
-  z-index: 100;
-}
-
-.spring-over:focus {
-  top: var(--s8);
-}
-
 /* Et element med hidden skjules altid, også når det har sin egen display-regel (fx filtrene i Arkiv) */
 [hidden] {
   display: none !important;
@@ -88,5 +73,19 @@ a {
 
   .kun-mobil {
     display: none;
+  }
+}
+
+/* Har brugeren slået animationer fra i sit system */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lys::after {
+    display: none !important;
   }
 }

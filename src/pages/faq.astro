@@ -18,7 +18,7 @@ import Naeste from '../components/Naeste.astro';
     </div>
   </section>
 
-  <!-- Alle grupper i én sektion, så der er 48 px mellem grupperne  -->
+  <!-- Alle grupper i én sektion  -->
   <section class="ramme grupper">
     <div class="gruppe">
       <h2 class="etiket">Bestilling</h2>
@@ -87,7 +87,7 @@ import Naeste from '../components/Naeste.astro';
 </Layout>
 
 <style>
-  /* Grupper 48 px fra hinanden, label 16 px over spørgsmålene */
+  /* Grupper  */
   .grupper {
     display: grid;
     gap: var(--s48);
@@ -120,7 +120,11 @@ import Naeste from '../components/Naeste.astro';
     display: none;
   }
 
-  /* + bliver til × når svaret er åbent */
+  /* + bliver til × når svaret er åbent (0,2 s, som al anden feedback) */
+  summary span {
+    transition: transform 0.2s ease-out;
+  }
+
   details[open] summary span {
     transform: rotate(45deg);
   }

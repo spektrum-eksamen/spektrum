@@ -1,6 +1,6 @@
 ---
 import Pil from './Pil.astro';
-// Header: logo + menu
+// Header: logo + menu. Den aktive side har en linje over ordet.
 // Mobil: menuen er et <details>-element, så den åbner og lukker uden JavaScript.
 import Logo from './Logo.astro';
 
@@ -74,6 +74,7 @@ const menu = [
 
   .header__logo {
     display: block;
+    padding: 10px 0; /* 44 px trykflade */
     width: 104px;
     color: var(--dyb-vin);
   }
@@ -189,21 +190,8 @@ const menu = [
       font-weight: 500;
     }
 
-    /* Linjen over det aktive ord */
-    .header__nav a[aria-current='page']::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--vin);
-    }
-  }
-
-  /* Hover: en tynd linje over ordet (gløden løber hen ad den) */
-  @media (hover: hover) and (min-width: 1024px) {
-    .header__nav a:not([aria-current='page']):hover::before {
+    /* Linjen over ordet: vokser ud fra midten ved hover (som linjen under arkivkortet) */
+    .header__nav a::before {
       content: '';
       position: absolute;
       top: 0;
@@ -211,6 +199,22 @@ const menu = [
       right: 0;
       height: 1px;
       background: var(--dyb-vin);
+      transform: scaleX(0);
+      transition: transform 0.4s ease-out;
+    }
+
+    /* Den aktive side */
+    .header__nav a[aria-current='page']::before { 
+      height: 2px;
+      background: var(--vin);
+      transform: scaleX(1);
+    }
+  }
+
+  /* Hover: linjen vokser ud fra midten og trækker sig tilbage, når musen går væk */
+  @media (hover: hover) and (min-width: 1024px) {
+    .header__nav a:hover::before {
+      transform: scaleX(1);
     }
   }
 </style>

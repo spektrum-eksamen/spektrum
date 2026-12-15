@@ -48,7 +48,7 @@ const { smykke, lazy = true } = Astro.props;
     transition: transform 0.4s ease-out;
   }
 
-  /* Lyset i kortet (Figma "Arkivkort v3 / D"): bred, skrå stribe (12°) */
+  /* Lyset i kortet, bred, skrå stribe (12°) */
   .kort__foto::after {
     content: '';
     position: absolute;
@@ -76,13 +76,6 @@ const { smykke, lazy = true } = Astro.props;
     .kort:hover .kort__foto::after {
       transform: translateX(216%) skewX(-12deg);
       transition: transform 6s ease-out;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .kort__foto img,
-    .kort__foto::after {
-      transition: none;
     }
   }
 </style>

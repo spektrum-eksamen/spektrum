@@ -15,7 +15,7 @@
 
 /* Labelen (TYPE, ÅR) flugter med første linje af valg */
 .filter-raekke > .etiket {
-  padding-top: var(--s8);
+  padding-top: var(--s12);
 }
 
 /* Valgene brydes over på flere linjer, så alle ord altid kan læses */
@@ -27,13 +27,27 @@
 
 .filter {
   position: relative;
-  padding: var(--s8) 0;
+  display: inline-block;
+  padding: var(--s12) 0; /* 44 px høj på mobil, nem at ramme med en finger */
   background: none;
   border: 0;
   color: var(--dyb-vin);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
+}
+
+/* Linjen over ordet: vokser ud fra midten ved hover (som menuen) */
+.filter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--dyb-vin);
+  transform: scaleX(0);
+  transition: transform 0.4s ease-out;
 }
 
 /* Aktivt filter */
@@ -45,29 +59,26 @@
 
 .filter[aria-pressed="true"]::before,
 .filter[aria-current="true"]::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   height: 2px;
   background: var(--vin);
+  transform: scaleX(1);
 }
 
-/* Hover */
 @media (hover: hover) {
-  .filter:not([aria-pressed="true"], [aria-current="true"]):hover::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--dyb-vin);
+  .filter:hover::before {
+    transform: scaleX(1);
   }
 }
 
 @media (min-width: 1024px) {
+  .filter {
+    padding: var(--s8) 0;
+  }
+
+  .filter-raekke > .etiket {
+    padding-top: var(--s8);
+  }
+
   .filter-raekke {
     grid-template-columns: repeat(12, 1fr);
   }

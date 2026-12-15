@@ -29,7 +29,7 @@
    "lys" = kun desktop. "lys lys--altid" = også mobil (sidens første store billede).
    */
 .lys::after {
-  content: '';
+  content: "";
   position: absolute;
   top: -20%;
   bottom: -20%;
@@ -54,13 +54,11 @@
 
 /* 0–89 % (24 s): striben glider skråt (18°) over billedet. 89–100 % (3 s): pause. */
 @keyframes lys {
-  0% { transform: translateX(0) skewX(-18deg); }
-  89%, 100% { transform: translateX(369%) skewX(-18deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lys::after {
-    animation: none;
-    display: none;
+  0% {
+    transform: translateX(0) skewX(-18deg);
+  }
+  89%,
+  100% {
+    transform: translateX(369%) skewX(-18deg);
   }
 }

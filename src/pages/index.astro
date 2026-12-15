@@ -73,6 +73,11 @@ const smykker = await fetch(url, options).then((res) => res.json());
 </section>
 
 <section class="citat-sektion ramme">
+  <!-- Linjen og labelen over citatet -->
+  <div class="kun-desktop">
+    <Sektionslabel>fra værkstedet</Sektionslabel>
+  </div>
+
   <blockquote class="forside-citat">
     <p class="citat">
       "Et smykke kan være en stærk måde at udtrykke sig på."
@@ -100,7 +105,7 @@ const smykker = await fetch(url, options).then((res) => res.json());
       <p class="etiket">journal / 2026</p>
 
       <h3 class="h3">
-        nogle gange viser stenen selv vejen.
+        nogle gange viser stenen selv vejen
       </h3>
 
       <div>
@@ -111,16 +116,19 @@ const smykker = await fetch(url, options).then((res) => res.json());
     </div>
   </div>
 </section>
-<section class="kontakt ramme">
-  <h2 class="h2">
-    nogle smykker begynder med en samtale.
-  </h2>
+<section class="ramme">
+  <!-- Linjen ligger på en indre div -->
+  <div class="kontakt">
+    <h2 class="h2">
+      nogle smykker begynder med en samtale
+    </h2>
 
-  <div class="sigHej-button">
-  <Knap href="/sig-hej/" type="udfyldt">
-    sig hej
-  </Knap>
-</div>
+    <div class="sigHej-button">
+      <Knap href="/sig-hej/" type="udfyldt">
+        sig hej
+      </Knap>
+    </div>
+  </div>
 </section>
 </Layout>
 
@@ -151,7 +159,7 @@ const smykker = await fetch(url, options).then((res) => res.json());
     margin: 0;
     display: grid;
     gap: var(--s16);
-    padding: var(--citat) 0;
+    padding-top: var(--citat); /* luft mellem label og citat; under citatet klarer sektionsafstanden resten */
   }
 
   .fra-journalen {

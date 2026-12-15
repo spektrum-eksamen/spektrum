@@ -1,6 +1,6 @@
 ---
 import Pil from './Pil.astro';
-// Footer: samme logik som headeren, derfor uden numre.
+// Footer
 import Logo from './Logo.astro';
 
 const kolonner = [
@@ -81,20 +81,52 @@ const mobilLinks = [
     margin-top: var(--sektion);
   }
 
+  /* Mobil: én linje over hele navigationen */
   .footer__links {
     border-top: var(--linje);
-    padding-top: var(--s32);
+    padding-top: var(--s24);
   }
 
   .footer a {
-    text-decoration: none;
     color: var(--dyb-vin);
+    text-decoration: none;
+  }
+
+  /* Linkene har samme skrift som menuen i headeren */
+  .footer__links a {
+    position: relative;
+    display: inline-block;
+    padding: var(--s12) 0; /* 44 px høj på mobil, nem at ramme med en finger */
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Linjen over ordet vokser ud fra midten ved hover (som i menuen) */
+  .footer__links a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--dyb-vin);
+    transform: scaleX(0);
+    transition: transform 0.4s ease-out;
+  }
+
+  @media (hover: hover) {
+    .footer__links a:hover::before {
+      transform: scaleX(1);
+    }
   }
 
   .footer__mobil {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s8) var(--s24);
+    gap: 0 var(--s24);
   }
 
   .footer__logo {
@@ -106,33 +138,44 @@ const mobilLinks = [
   .footer__bund {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     border-top: var(--linje);
     padding: var(--s16) 0 var(--s32);
   }
 
+  /* "Til toppen": større trykflade, uden at teksten flytter sig */
+  .footer__bund a {
+    padding: var(--s12) 0;
+    margin: calc(var(--s12) * -1) 0;
+  }
+
   @media (min-width: 1024px) {
+    /* Desktop: hver kolonne har sin egen linje i stedet for én fælles */
+    .footer__links {
+      border-top: 0;
+      padding-top: 0;
+    }
+
     .footer__kolonner {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       column-gap: var(--s24);
     }
 
-    .footer__titel {
-      margin-bottom: var(--s16);
+    /* Linjen ligger 4 px over sit eget ord og 12 px under ordet ovenfor */
+    .footer__links a {
+      padding: var(--s4) 0 var(--s12);
     }
 
-    .footer__kolonner li + li {
-      margin-top: var(--s8);
+    /* Titlen er en sektionslabel: linje over og label under */
+    .footer__titel {
+      border-top: var(--linje);
+      padding-top: var(--s16);
+      margin-bottom: var(--s12);
     }
 
     .footer__logo {
       margin: var(--s64) 0 var(--s16);
-    }
-  }
-
-  @media (hover: hover) {
-    .footer a:hover {
-      color: var(--vin);
     }
   }
 </style>
