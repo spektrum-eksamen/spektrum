@@ -27,7 +27,7 @@ import Naeste from "../components/Naeste.astro";
 
       <div class="sighej__formular">
         <!-- Netlify Forms modtager beskeden, uden JavaScript. "bot-felt" fanger spam-robotter. -->
-                <form
+        <form
           id="formular"
           name="sig-hej"
           method="POST"
@@ -118,56 +118,3 @@ import Naeste from "../components/Naeste.astro";
     display: grid;
     gap: var(--s24);
     align-content: start;
-  }
-
-  #formular {
-    display: grid;
-    gap: var(--s24);
-  }
-
-  #formular label {
-    display: grid;
-    gap: var(--s8);
-  }
-
-  #formular input,
-  #formular textarea {
-    width: 100%;
-    padding: var(--s12);
-    border: var(--linje);
-    border-radius: var(--radius);
-    background: transparent;
-    font-family: var(--sans);
-    font-size: 16px;
-  }
-
-  #formular input {
-    height: 52px;
-  }
-
-  #formular textarea {
-    min-height: 160px;
-    resize: vertical;
-  }
-
-  .send {
-    display: grid;
-    gap: var(--s24);
-  }
-
-  @media (min-width: 1024px) {
-    .sighej__titel {
-      margin-bottom: var(--s48);
-    }
-
-    .sighej {
-      grid-template-columns: 5fr 6fr;
-      gap: var(--s120);
-      align-items: start;
-    }
-
-    .sighej__foto {
-      aspect-ratio: 4 / 5;
-    }
-  }
-</style>
