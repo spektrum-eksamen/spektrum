@@ -1,16 +1,18 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Knap from '../components/Knap.astro';
-import Henvisning from '../components/Henvisning.astro';
-import Trin from '../components/Trin.astro';
-import Naeste from '../components/Naeste.astro';
+import Layout from "../layouts/Layout.astro";
+import Knap from "../components/Knap.astro";
+import Henvisning from "../components/Henvisning.astro";
+import Trin from "../components/Trin.astro";
+import Naeste from "../components/Naeste.astro";
 ---
 
-<Layout titel="Sig hej" aktiv="Sig hej" beskrivelse="Skriv til Jonas med en idé eller et nummer fra arkivet. Han svarer selv, som regel inden for et par dage.">
+<Layout
+  titel="Sig hej"
+  aktiv="Sig hej"
+  beskrivelse="Skriv til Jonas med en idé eller et nummer fra arkivet. Han svarer selv, som regel inden for et par dage."
+>
   <section class="ramme">
-    <h1 class="sighej__titel h1">
-      nogle smykker begynder med en samtale
-    </h1>
+    <h1 class="sighej__titel h1">nogle smykker begynder med en samtale</h1>
 
     <div class="sighej">
       <div class="sighej__foto foto lys lys--altid">
@@ -25,21 +27,43 @@ import Naeste from '../components/Naeste.astro';
 
       <div class="sighej__formular">
         <!-- Netlify Forms modtager beskeden, uden JavaScript. "bot-felt" fanger spam-robotter. -->
-        <form id="formular" name="sig-hej" method="POST" data-netlify="true" netlify-honeypot="bot-felt">
+        <form
+          id="formular"
+          name="sig-hej"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-felt"
+        >
           <input type="hidden" name="form-name" value="sig-hej" />
-          <p class="skjult"><label>Udfyld ikke dette felt: <input name="bot-felt" /></label></p>
+          <p class="skjult">
+            <label>
+              Udfyld ikke dette felt: <input name="bot-felt" />
+            </label>
+          </p>
 
           <div class="navn">
             <label class="etiket">
               navn
-              <input type="text" id="navn" name="navn" autocomplete="name" required />
+              <input
+                type="text"
+                id="navn"
+                name="navn"
+                autocomplete="name"
+                required
+              />
             </label>
           </div>
 
-          <div class="mail">
+          <div class="email">
             <label class="etiket">
               mail
-              <input type="email" id="mail" name="mail" autocomplete="email" required />
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
             </label>
           </div>
 
@@ -51,17 +75,13 @@ import Naeste from '../components/Naeste.astro';
           </div>
 
           <div class="send">
-            <p>
-              Fx: SPKTRM 2026-01 i guld · din ringstørrelse · et budget.
-            </p>
+            <p>Fx: SPKTRM 2026-01 i guld · din ringstørrelse · et budget.</p>
 
             <Knap type="udfyldt" knap={true}>
               Send
             </Knap>
 
-            <p>
-              Dine oplysninger bruges kun til at svare dig.
-            </p>
+            <p>Dine oplysninger bruges kun til at svare dig.</p>
 
             <Henvisning tekst="Spørgsmål om pris og levering?" />
           </div>
