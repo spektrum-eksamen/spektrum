@@ -13,7 +13,7 @@ På sitet kan man:
 - se alle smykker i arkivet, sorteret efter år, og filtrere på type
 - åbne en side for hvert smykke
 - læse journalen, om Jonas og FAQ
-- se, hvordan man bestiller (formularen på Sig hej er ikke koblet til endnu)
+- skrive til Jonas via formularen på Sig hej
 
 Fotoene er Jonas' egne. Han havde ikke nok, så nogle er lavet i Adobe Firefly ud fra hans smykker.
 

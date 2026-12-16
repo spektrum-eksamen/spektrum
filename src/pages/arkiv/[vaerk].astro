@@ -51,7 +51,7 @@ const foto = `/images/arkiv/${smykke.aar}/spktrm-${smykke.nummer}`;
     <div class="vaerk">
       <div class="vaerk__galleri">
         <div class="foto foto--4x5 lys lys--altid">
-          <img src={`${foto}-1.webp`} alt={`SPKTRM ${smykke.nummer}, ${smykke.type.toLowerCase()} i ${smykke.metal}`} width="800" height="1000" />
+          <img fetchpriority="high" src={`${foto}-1.webp`} alt={`SPKTRM ${smykke.nummer}, ${smykke.type.toLowerCase()} i ${smykke.metal}`} width="800" height="1000" />
         </div>
 
         <div class="vaerk__smaa">
