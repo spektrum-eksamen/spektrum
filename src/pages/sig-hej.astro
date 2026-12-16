@@ -27,10 +27,11 @@ import Naeste from "../components/Naeste.astro";
 
       <div class="sighej__formular">
         <!-- Netlify Forms modtager beskeden, uden JavaScript. "bot-felt" fanger spam-robotter. -->
-        <form
+                <form
           id="formular"
           name="sig-hej"
           method="POST"
+          action="/tak/"
           data-netlify="true"
           netlify-honeypot="bot-felt"
         >

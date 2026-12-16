@@ -79,8 +79,8 @@ const aarListe = [2026, 2025, 2024, 2023];
         </div>
 
         <div class="aar__kort">
-          {smykker.filter((smykke) => smykke.aar === aar).map((smykke) => (
-            <Kort smykke={smykke} />
+         {smykker.filter((smykke) => smykke.aar === aar).map((smykke, j) => (
+  <Kort smykke={smykke} lazy={i > 0 || j > 3} />
           ))}
         </div>
 
