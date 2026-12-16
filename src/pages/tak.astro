@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Knap from "../components/Knap.astro";
+---
+
+<Layout>
+  <section class="tak ramme">
+    <h1 class="h1">tak. din besked er sendt.</h1>
+    <p>
+      Jonas svarer på mail, som regel inden for et par dage. Imens kan du kigge
+      i arkivet.
+    </p>
+
+    <div class="sighej__foto foto lys lys--altid">
+      <img
+        class="img"
+        src=""
+        width="800"
+        height="1000"
+        alt="closeup af en indpakket ring"
+      />
+    </div>
+
+    <Knap href="/arkiv/" type="omrids">
+      se arkivet
+    </Knap>
+  </section>
+</Layout>
+
+<style>
+  .tak {
+    display: grid;
+    gap: var(--s32);
+  }
+
+  .sighej__foto {
+    aspect-ratio: 5 / 4;
+  }
+
+  .sighej__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 1024px) {
+    .tak {
+      grid-template-columns: repeat(12, 1fr);
+      align-items: start;
+    }
+
+    .tak h1 {
+      grid-column: 1 / 8;
+    }
+
+    .tak p {
+      grid-column: 8 / 13;
+    }
+
+    .sighej__foto {
+      grid-column: 1 / 13;
+      aspect-ratio: 2 / 1;
+    }
+  }
+</style>
